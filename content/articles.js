@@ -1,8 +1,10 @@
+import ezra5BeginAgain from './ezra-5-begin-again';
 import ezra4GodsPurposeStands from './ezra-4-gods-purpose-stands';
 import restoredPeopleWorship from './restored-people-worship';
 import godGathersHisPeople from './god-gathers-his-people';
 
 export const articles = [
+  ezra5BeginAgain,
   ezra4GodsPurposeStands,
   restoredPeopleWorship,
   godGathersHisPeople,
