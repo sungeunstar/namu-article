@@ -1,7 +1,7 @@
 const article = {
   "slug": "ezra-4-gods-purpose-stands",
   "eyebrow": "SUNDAY MESSAGE · EZRA 4:1–24",
-  "title": "대적들은 하나님의 뜻을 실패하게 만들 수 없습니다",
+  "title": "멈춘 공사, 멈추지 않는 일하심",
   "subtitle": "교회는 그리스도의 승리를 믿고 낙심 가운데서도 말씀과 사명을 붙들어야 한다.",
   "date": "2026.11.22",
   "readTime": "35 min read",
@@ -26,7 +26,7 @@ const article = {
       "blocks": [
         {
           "type": "quote",
-          "text": "설교 내용을 바탕으로 정리한 제목입니다. 녹취의 일부 잘못 인식된 인명과 절 번호는 성경 본문에 맞게 표기했습니다."
+          "text": "녹취의 일부 잘못 인식된 인명과 절 번호는 성경 본문에 맞게 표기했습니다."
         },
         {
           "type": "p",
