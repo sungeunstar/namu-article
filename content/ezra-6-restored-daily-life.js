@@ -1,7 +1,7 @@
 const article = {
   "slug": "ezra-6-restored-daily-life",
   "eyebrow": "SUNDAY MESSAGE · EZRA 6:1–22",
-  "title": "하나님이 회복하신 평범하지 않은 일상",
+  "title": "평범하지 않은 평범함",
   "subtitle": "하나님은 예수 그리스도 안에서 예배하는 일상을 회복시키시고, 교회와 가정과 일터에서 우리를 새롭게 하신다.",
   "date": "2026.12.06",
   "readTime": "30 min read",
@@ -25,10 +25,6 @@ const article = {
       "number": "01",
       "title": "설교의 핵심",
       "blocks": [
-        {
-          "type": "quote",
-          "text": "설교 내용을 바탕으로 정리한 제목입니다."
-        },
         {
           "type": "p",
           "text": "하나님은 바벨론 포로에서 돌아온 이스라엘 백성에게 성전을 다시 세워주시고, 하나님을 예배하며 함께 살아가는 일상을 회복시켜 주셨다."
