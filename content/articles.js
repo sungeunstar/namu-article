@@ -1,3 +1,4 @@
+import ezra8GodBuildsThroughHisWord from './ezra-8-god-builds-through-his-word';
 import ezra7GodBuildsThroughHisWord from './ezra-7-god-builds-through-his-word';
 import ezra6RestoredDailyLife from './ezra-6-restored-daily-life';
 import ezra5BeginAgain from './ezra-5-begin-again';
@@ -6,6 +7,7 @@ import restoredPeopleWorship from './restored-people-worship';
 import godGathersHisPeople from './god-gathers-his-people';
 
 export const articles = [
+  ezra8GodBuildsThroughHisWord,
   ezra7GodBuildsThroughHisWord,
   ezra6RestoredDailyLife,
   ezra5BeginAgain,
