@@ -51,10 +51,8 @@
   translate: 0 -50%;
   transform: none;
   text-align: right;
-  font:
-    830 5.92cqw/1.09 "Pretendard Variable",
-    sans-serif;
-  letter-spacing: -0.061em;
+  font: 700 5.6cqw/1.16 var(--serif-ko);
+  letter-spacing: -0.045em;
   word-break: keep-all;
   perspective: 96cqw;
 }
@@ -120,7 +118,8 @@
 .sequence-end {
   position: absolute;
   inset: 0;
-  background: var(--stock);
+  z-index: 50;
+  background: #000;
   opacity: 0;
 }
 .sequence
@@ -220,4 +219,11 @@
 .sequence .mast,
 .sequence .folio {
   color: #f8c772;
+}
+
+/* One serif family for the whole screen: Bodoni Moda (Latin) + Noto Serif KR (Korean). */
+.sequence .caption,
+.sequence .mast,
+.sequence .folio {
+  font-family: var(--display);
 }

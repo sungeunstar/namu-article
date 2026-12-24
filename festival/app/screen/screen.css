@@ -27,7 +27,8 @@
   --foil: #f8c772;
   --line: #bd8c567a;
   --dim: #462128;
-  --display: "Bodoni Moda", serif;
+  --display: "Bodoni Moda", "Noto Serif KR", serif;
+  --serif-ko: "Noto Serif KR", "Bodoni Moda", serif;
   color: var(--type);
   background: #0e0204;
   font-variant-numeric: tabular-nums;

@@ -17,8 +17,8 @@ export const scenes = [
   {
     label: "성부 하나님의 사랑",
     ghost: "Before",
-    line: "창세 전에 성부 하나님께서는\n그리스도 안에서 우리를",
-    accent: "자녀로 삼기로 예정하셨습니다.",
+    line: "성부 하나님은 죄로 인해\n멀어진 우리를 위해",
+    accent: "예수 그리스도를 보내 주셨습니다.",
     tone: "red",
   },
   {
@@ -71,7 +71,10 @@ export const scenes = [
     tone: "red",
   },
 ];
-export const filmUnits = scenes.length * 10;
+// Scenes 1–9 take 10 units each; the title stays longer, then the film fades out.
+export const titleHold = 30;
+export const filmUnits = (scenes.length - 1) * 10 + titleHold;
+export const fadeOutAt = filmUnits - 5;
 export function position(data: Film) {
   const f = data.film;
   const elapsed =
@@ -82,7 +85,7 @@ export function position(data: Film) {
 export function indexAt(seconds: number, duration: number) {
   return Math.min(
     scenes.length - 1,
-    Math.floor((seconds * scenes.length) / duration + 0.00001),
+    Math.floor((seconds * filmUnits) / duration / 10 + 0.00001),
   );
 }
 export function time(seconds: number) {

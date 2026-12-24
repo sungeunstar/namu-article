@@ -18,6 +18,9 @@ import { filmUnits, indexAt, scenes } from "@/lib/film";
 import type { Screen, Pulse } from "@/lib/model";
 import "@fontsource/bodoni-moda/latin-400.css";
 import "@fontsource/bodoni-moda/latin-400-italic.css";
+import "@fontsource/noto-serif-kr/korean-500.css";
+import "@fontsource/noto-serif-kr/korean-700.css";
+import "@fontsource/noto-serif-kr/latin-700.css";
 import "./screen.css";
 import { Sequence } from "./sequence";
 
@@ -507,7 +510,9 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
         select(n);
         return;
       }
-      const phase = full ? (elapsed * scenes.length) / duration - index : 0;
+      const phase = full
+        ? Math.min(1, (elapsed * filmUnits) / duration / 10 - index)
+        : 0;
       motion.current.phase = reduce.current ? 0.5 : now * 0.00019;
       if (full && !reduce.current) {
         const beat = (elapsed / duration) * filmUnits;

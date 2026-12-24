@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { gsap } from "gsap";
-import { scenes } from "@/lib/film";
+import { fadeOutAt, scenes } from "@/lib/film";
 import "./sequence.css";
 
 function Words({ text }: { text: string }) {
@@ -265,7 +265,8 @@ export function Sequence({
         90.4,
         1.45,
       );
-      tween(".sequence-end", { opacity: 1 }, 98.8, 1.2);
+      // Hold the title, then fade the whole screen to black.
+      tween(".sequence-end", { opacity: 1, ease: "power1.inOut" }, fadeOutAt, 4);
       for (const [at, color, grid] of [
         [9.94, "#780016", "#780016"],
         [19.26, "#f8c772", "#ffcf82"],

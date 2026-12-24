@@ -104,7 +104,8 @@ try {
     assert.equal(await page.locator("audio,input[type=file]").count(), 0);
   }
   for (let i = 1; i <= 10; i++) {
-    await film.clock.fastForward(12000);
+    // The first nine scenes run for 10 seconds each, then the title holds for 30.
+    await film.clock.fastForward(i === 10 ? 30000 : 10000);
     await film.waitForSelector('[data-scene="' + (i % 10) + '"]', {
       timeout: 4500,
     });
