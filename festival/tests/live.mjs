@@ -103,16 +103,21 @@ try {
   for (const page of [screen, film]) {
     assert.equal(await page.locator("audio,input[type=file]").count(), 0);
   }
-  for (let i = 1; i <= 10; i++) {
-    // The first nine scenes run for 10 seconds each, then the title holds for 30.
-    await film.clock.fastForward(i === 10 ? 30000 : 10000);
-    await film.waitForSelector('[data-scene="' + (i % 10) + '"]', {
+  const chapters = [
+    "십자가와 부활", "믿음", "그리스도와 하나 되어", "하나님 나라의 회복",
+    "한 몸 된 교회", "성탄의 기쁨", "2026년 12월 25일",
+  ];
+  for (let i = 1; i <= 13; i++) {
+    await film.clock.fastForward(i === 13 ? 30000 : 7500);
+    await film.waitForSelector('[data-scene="' + (i % 13) + '"]', {
       timeout: 4500,
     });
     assert.equal(await film.locator(".join").count(), 0);
-    if (i === 9) {
-      await see(film, "NAMU");
-      await see(film, "10 — 우리에게 오신 예수님을 함께 기뻐합니다.");
+    if (i >= 6 && i <= 12) {
+      const plate = film.locator('[data-chapter="' + i + '"]');
+      assert.equal(await plate.locator(".caption").textContent(),
+        String(i + 1).padStart(2, "0") + " — " + chapters[i - 6]);
+      if (i === 12) await see(film, "NAMU");
     }
     if (i === 6) await shot(film, "christmas-ending");
   }

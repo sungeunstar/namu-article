@@ -39,6 +39,12 @@
   --dim: #a12230;
   --line: #eebf9480;
 }
+.stage.pine,
+.plate.pine {
+  --stock: #0b332d;
+  --foil: #ffcf82;
+  --dim: #155047;
+}
 .stage.ivory {
   --stock: #fffdf2;
   --type: #770012;

@@ -406,7 +406,7 @@ function SpecialArt({ gift }: { gift: boolean }) {
 function Show({ data, film }: { data: Projection; film: boolean }) {
   const [index, select] = useState(film ? 0 : -1);
   const scene = useRef<HTMLElement>(null);
-  const motion = useRef({ phase: 0, turn: 0 });
+  const motion = useRef({ phase: 0, turn: 0, beat: 0 });
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const score = useRef<gsap.core.Timeline | null>(null);
   const opening = data.mode === "opening";
@@ -511,8 +511,9 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
         ? Math.min(1, (elapsed * filmUnits) / duration / 10 - index)
         : 0;
       motion.current.phase = reduce.current ? 0.5 : now * 0.00019;
+      const beat = full ? (elapsed / duration) * filmUnits : 0;
+      motion.current.beat = reduce.current ? 0 : beat;
       if (full && !reduce.current) {
-        const beat = (elapsed / duration) * filmUnits;
         const t = Math.min(1, Math.max(0, (beat - 57.6) / 4.18));
         motion.current.turn = t * t * (3 - 2 * t) * Math.PI;
         motion.current.phase = Math.min(71, Math.max(48, beat)) * 0.23;
@@ -539,7 +540,7 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
     return (
       <section ref={scene} data-scene={index} className="stage rolling">
         <Sequence index={index} score={score}>
-          <Cross motion={motion} />
+          <Cross motion={motion} opening />
         </Sequence>
       </section>
     );

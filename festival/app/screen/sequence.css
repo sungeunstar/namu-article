@@ -88,7 +88,7 @@
   white-space: pre-line;
 }
 .sequence .plate[data-chapter="6"] h2 {
-  font-size: 1.16em;
+  font-size: 1.04em;
   margin-top: 0.12em;
 }
 .sequence .plate.title .lyric.lyric {
@@ -127,7 +127,10 @@
     [data-chapter="1"],
     [data-chapter="2"],
     [data-chapter="7"],
-    [data-chapter="8"]
+    [data-chapter="8"],
+    [data-chapter="9"],
+    [data-chapter="10"],
+    [data-chapter="11"]
   )
   .lyric.lyric {
   font-size: 3.86cqw;
@@ -143,7 +146,16 @@
 .sequence .plate[data-chapter="2"] .ghost {
   font-size: 13cqw;
 }
-.sequence .plate[data-chapter="9"] .caption {
+.sequence .plate[data-chapter="8"] .lyric.lyric,
+.sequence .plate[data-chapter="11"] .lyric.lyric {
+  font-size: 4.45cqw;
+}
+.sequence .plate[data-chapter="7"] h2,
+.sequence .plate[data-chapter="8"] h1,
+.sequence .plate[data-chapter="11"] h2 {
+  white-space: pre-line;
+}
+.sequence .plate.title .caption {
   font-size: 1.78cqw;
   letter-spacing: -0.02em;
 }

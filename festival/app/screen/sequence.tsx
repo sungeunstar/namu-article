@@ -3,6 +3,8 @@ import { gsap } from "gsap";
 import { fadeOutAt, scenes } from "@/lib/film";
 import "./sequence.css";
 
+const titleIndex = scenes.length - 1;
+
 function Words({ text }: { text: string }) {
   return text.split(" ").map((word, i) => (
     <span key={i} className="word">
@@ -230,7 +232,11 @@ export function Sequence({
         69,
         1.95,
       );
-      enter(7, ".ghost", { opacity: 0, xPercent: -20 }, 70, 2);
+      // Reuse the cross canvas in the left panel for the five brass emblems.
+      tl.set(q(".dimensional"), {
+        xPercent: 0, scale: 0.9, transformOrigin: "50% 50%",
+      }, 70.4);
+      tween(".dimensional", { opacity: 1, scale: 1 }, 70.45, 1.4);
       enter(7, "h1", { xPercent: 32, opacity: 0 }, 70, 1.46);
       enter(7, "h2", { yPercent: 38, opacity: 0 }, 71.65, 1.6);
       tl.set(
@@ -252,17 +258,24 @@ export function Sequence({
         78.72,
         2.27,
       );
-      enter(8, ".ghost", { opacity: 0, scale: 1.15 }, 80.1, 1.6);
       enter(8, "h1", { opacity: 0, yPercent: -26 }, 80.45, 1.3);
       enter(8, "h2", { opacity: 0, yPercent: 26 }, 81.65, 1.5);
       leave(8, ".lyric", { opacity: 0 }, 88.3, 1.2);
-      enter(9, ".ghost", { opacity: 0, xPercent: -20 }, 90, 2);
-      enter(9, "h1", { xPercent: 32, opacity: 0 }, 90, 1.46);
+      for (let i = 9; i < titleIndex; i++) {
+        const at = i * 10;
+        enter(i, "h1", { opacity: 0, yPercent: 20 }, at + 0.12, 1.35);
+        enter(i, "h2", { clipPath: "inset(0 0 0 100%)" }, at + 1.18, 1.62);
+        leave(i, ".lyric", { opacity: 0, yPercent: -9 }, at + 8.2, 1.32);
+      }
+      const titleAt = titleIndex * 10;
+      tween(".dimensional", { scale: 0.48, opacity: 0 }, titleAt - 1.8, 1.75);
+      enter(titleIndex, ".ghost", { opacity: 0, xPercent: -20 }, titleAt, 2);
+      enter(titleIndex, "h1", { xPercent: 32, opacity: 0 }, titleAt, 1.46);
       enter(
-        9,
+        titleIndex,
         ".letter",
         { opacity: 0, rotationY: -92, scale: 1.7, stagger: 0.108 },
-        90.4,
+        titleAt + 0.4,
         1.45,
       );
       // Hold the title, then fade the whole screen to black.
@@ -272,8 +285,6 @@ export function Sequence({
         [19.26, "#f8c772", "#ffcf82"],
         [39.9, "#780016", "#780016"],
         [49.47, "#f8c772", "#ffcf82"],
-        [79.92, "#780016", "#780016"],
-        [89.92, "#f8c772", "#ffcf82"],
       ] as const) {
         tween(".mast,.folio", { color }, at, 0.56);
         if (at !== 49.47) tween(".axis", { backgroundColor: grid }, at, 0.52);
@@ -289,7 +300,7 @@ export function Sequence({
     <div className="sequence" ref={ref}>
       {scenes.map((s, i) => (
         <div
-          className={"plate " + s.tone + (i === 9 ? " title" : "")}
+          className={"plate " + s.tone + (i === titleIndex ? " title" : "")}
           style={{
             visibility: Math.abs(index - i) <= 1 ? "visible" : "hidden",
           }}
@@ -298,7 +309,7 @@ export function Sequence({
           data-chapter={i}
         >
           <div className="paper-stock" />
-          {[0, 1, 2, 4, 7, 8, 9].includes(i) && (
+          {[0, 1, 2, 4, titleIndex].includes(i) && (
             <div className="ghost" aria-hidden="true">
               {s.ghost}
             </div>
@@ -309,7 +320,7 @@ export function Sequence({
           <div className={"lyric" + (index === i ? " copy" : "")}>
             <h1>{i === 1 ? <Words text={s.line} /> : s.line}</h1>
             <h2>
-              {i === 9
+              {i === titleIndex
                 ? Array.from(s.accent, (letter, n) => (
                     <span key={n} className="letter">
                       {letter}
