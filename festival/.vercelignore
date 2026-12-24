@@ -1,0 +1,11 @@
+.local
+.env*
+.next
+.next-build
+supabase
+tests
+scripts
+*.tsbuildinfo
+*.md
+.git
+node_modules

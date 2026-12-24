@@ -1,0 +1,223 @@
+.sequence,
+.plate,
+.paper-stock {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sequence {
+  isolation: isolate;
+  perspective: 125cqw;
+}
+.plate {
+  visibility: hidden;
+  perspective: 110cqw;
+  color: var(--type);
+}
+.plate.red {
+  --stock: #800011;
+  --foil: #ffce76;
+  --dim: #a12230;
+}
+.plate.ivory {
+  --stock: #fffdf2;
+  --type: #770012;
+  --foil: #770012;
+  --dim: #f2d6ce;
+}
+.paper-stock {
+  background: var(--stock);
+}
+.plate[data-chapter="1"] {
+  clip-path: circle(125% at 94.5% 63%);
+}
+.plate[data-chapter="4"],
+.plate[data-chapter="8"] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+.plate[data-chapter="7"] {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.plate .ghost {
+  font-size: 16.2cqw;
+  letter-spacing: -0.085em;
+}
+.plate .lyric,
+.sequence .plate .lyric.copy {
+  position: absolute;
+  right: 3.4%;
+  width: 56%;
+  top: 51%;
+  translate: 0 -50%;
+  transform: none;
+  text-align: right;
+  font:
+    830 5.92cqw/1.09 "Pretendard Variable",
+    sans-serif;
+  letter-spacing: -0.061em;
+  word-break: keep-all;
+  perspective: 96cqw;
+}
+.sequence .lyric h1,
+.sequence .lyric h2 {
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(0% -2% 0% -2%);
+  white-space: nowrap;
+}
+.sequence .lyric h2 {
+  color: var(--foil);
+}
+.sequence .plate:is([data-chapter="0"], [data-chapter="5"]) .lyric.lyric {
+  font: 400 8cqw/1.21 var(--display);
+  letter-spacing: -0.055em;
+}
+.sequence .plate:is([data-chapter="0"], [data-chapter="5"]) .lyric h1 {
+  font-style: italic;
+  padding-right: 0.13em;
+}
+.sequence .plate[data-chapter="6"] .lyric.lyric {
+  left: 4%;
+  text-align: left;
+  right: auto;
+  font-size: 4.05cqw;
+  line-height: 1.24;
+  width: 60%;
+}
+.sequence .plate[data-chapter="6"] h1 {
+  white-space: pre-line;
+}
+.sequence .plate[data-chapter="6"] h2 {
+  font-size: 1.16em;
+  margin-top: 0.12em;
+}
+.sequence .plate.title .lyric.lyric {
+  font: 400 8.45cqw/1.06 var(--display);
+  width: 61%;
+  letter-spacing: -0.048em;
+  right: 3.9%;
+}
+.sequence .title .lyric h1 {
+  font-style: italic;
+  padding-right: 0.12em;
+}
+.sequence .title .lyric h2 {
+  perspective: 120cqw;
+}
+.word,
+.letter {
+  display: inline-block;
+}
+.letter {
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.word + .word {
+  margin-left: 0.19em;
+}
+.sequence-end {
+  position: absolute;
+  inset: 0;
+  background: var(--stock);
+  opacity: 0;
+}
+.sequence
+  .plate:is(
+    [data-chapter="1"],
+    [data-chapter="2"],
+    [data-chapter="7"],
+    [data-chapter="8"]
+  )
+  .lyric.lyric {
+  font-size: 3.86cqw;
+  line-height: 1.24;
+}
+.sequence .plate:is([data-chapter="2"], [data-chapter="3"]) h1 {
+  white-space: pre-line;
+}
+.sequence .plate:is([data-chapter="3"], [data-chapter="4"]) .lyric.lyric {
+  font-size: 4.85cqw;
+  line-height: 1.2;
+}
+.sequence .plate[data-chapter="2"] .ghost {
+  font-size: 13cqw;
+}
+.sequence .plate[data-chapter="9"] .caption {
+  font-size: 1.78cqw;
+  letter-spacing: -0.02em;
+}
+.axis {
+  position: absolute;
+  background: var(--foil);
+  opacity: 0.52;
+}
+.axis-x {
+  top: 81%;
+  width: 100%;
+  left: 0;
+  height: 1px;
+}
+.axis-y {
+  left: 36.6%;
+  top: 14.6%;
+  height: 85.4%;
+  width: 1px;
+}
+.dimensional {
+  position: absolute;
+  left: 0;
+  top: 14.6%;
+  height: 66.4%;
+  width: 36.6%;
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+}
+.sequence .sculpture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: none;
+}
+.fold {
+  position: absolute;
+  top: 52%;
+  height: 1.5px;
+  width: 22%;
+  background: var(--foil);
+  transform: scaleX(0);
+}
+.fold-a,
+.fold-b {
+  left: 7.3%;
+}
+.cradle {
+  position: absolute;
+  left: 6.1%;
+  width: 24.4%;
+  top: 39.1%;
+  color: #ffcf82;
+  transform: scaleX(0.05);
+  opacity: 0;
+  transform-origin: 50% 60%;
+}
+.bethlehem {
+  opacity: 0;
+  position: absolute;
+  left: 96%;
+  top: 60.4%;
+  width: 14cqw;
+  translate: -50% -50%;
+  transform: scale(0);
+  color: #ffcc79;
+}
+.sequence .meter {
+  background: currentColor;
+  mix-blend-mode: difference;
+}
+.sequence .mast,
+.sequence .folio {
+  color: #f8c772;
+}

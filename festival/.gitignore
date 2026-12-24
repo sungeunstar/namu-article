@@ -1,0 +1,10 @@
+.env*
+!.env.example
+*.tsbuildinfo
+.local/
+.next-build/
+supabase/.temp/
+next-env.d.ts
+test-results/
+
+.vercel

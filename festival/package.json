@@ -1,0 +1,42 @@
+{
+  "name": "namu-crossmas",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "rehearse": "node scripts/rehearse.mjs",
+    "rehearse:phone": "npm run build && node scripts/rehearse.mjs --start",
+    "test": "node --test tests/db.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bodoni-moda": "5.3.1",
+    "@fontsource/great-vibes": "5.3.1",
+    "@supabase/supabase-js": "2.121.0",
+    "gsap": "3.15.1",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "pretendard": "1.3.9",
+    "qrcode.react": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "jsqr": "1.4.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "postcss": "8.5.35",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

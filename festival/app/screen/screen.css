@@ -1,0 +1,583 @@
+.projector {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #050102;
+  color: white;
+}
+.canvasbox {
+  width: min(100vw, 177.777778dvh);
+  aspect-ratio: 16/9;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.stage,
+.edition,
+.wash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.stage {
+  --stock: #140305;
+  --type: #fffdf6;
+  --foil: #f8c772;
+  --line: #bd8c567a;
+  --dim: #462128;
+  --display: "Bodoni Moda", serif;
+  color: var(--type);
+  background: #0e0204;
+  font-variant-numeric: tabular-nums;
+}
+.stage.red {
+  --stock: #800011;
+  --foil: #ffce76;
+  --dim: #a12230;
+  --line: #eebf9480;
+}
+.stage.ivory {
+  --stock: #fffdf2;
+  --type: #770012;
+  --foil: #770012;
+  --dim: #f2d6ce;
+  --line: #8a0f26a3;
+}
+.wash {
+  background: var(--stock);
+}
+.mast,
+.folio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  left: 3.2%;
+  right: 3.2%;
+  position: absolute;
+  color: var(--foil);
+}
+.mast {
+  top: 4.8%;
+  font-size: 1cqw;
+  letter-spacing: 0.14em;
+  font-weight: 650;
+}
+.mast strong {
+  display: flex;
+  align-items: center;
+  gap: 0.48cqw;
+}
+.mast strong:before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 0.73cqw;
+  height: 0.73cqw;
+}
+.mast em {
+  font-weight: 500;
+  font-style: normal;
+}
+.mast span:first-of-type {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mast span:last-child {
+  letter-spacing: 0.06em;
+  font-size: 1.07cqw;
+}
+.vertical,
+.horizontal {
+  position: absolute;
+  background: var(--line);
+  z-index: 1;
+}
+.vertical {
+  width: max(1px, 0.068cqw);
+  left: 36.6%;
+  top: 14.6%;
+  bottom: 0;
+}
+.horizontal {
+  height: max(1px, 0.068cqw);
+  top: 81%;
+  left: 0;
+  right: 0;
+}
+.caption {
+  position: absolute;
+  left: 39.5%;
+  top: 19.4%;
+  font-weight: 640;
+  letter-spacing: 0.02em;
+  font-size: 1.41cqw;
+  color: var(--foil);
+}
+.ghost {
+  position: absolute;
+  left: 1.6%;
+  top: 49.5%;
+  translate: var(--drift, 0%) -50%;
+  color: var(--dim);
+  font-family: var(--display);
+  font-size: 16.4cqw;
+  letter-spacing: -0.095em;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+.copy {
+  position: absolute;
+  right: 3.4%;
+  width: 56%;
+  top: 51%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 5.92cqw;
+  font-weight: 830;
+  letter-spacing: -0.061em;
+  line-height: 1.09;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.slice {
+  clip-path: inset(0 -0.25em);
+  margin: -0.09em 0;
+  padding: 0.09em 0;
+  font-weight: inherit;
+  line-height: inherit;
+  font-size: inherit;
+}
+.slice span {
+  display: block;
+}
+.copy h2 {
+  color: var(--foil);
+}
+.title .copy {
+  font-family: var(--display);
+  font-size: 8.45cqw;
+  line-height: 1.01;
+  letter-spacing: -0.048em;
+  font-weight: 400;
+  width: 61%;
+  right: 3.9%;
+  top: 50%;
+}
+.title h1 {
+  font-style: italic;
+  padding-right: 0.09em;
+}
+.title h2 {
+  font-size: 1.018em;
+}
+.title .slice {
+  padding-block: 0.13em;
+  margin-block: -0.13em;
+}
+.stage[data-scene="0"] .copy,
+.stage[data-scene="5"] .copy,
+.secret h1,
+.closing h1 {
+  font-family: var(--display);
+  font-size: 8cqw;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+.stage[data-scene="0"] h1,
+.stage[data-scene="5"] h1,
+.secret h1,
+.closing h1 {
+  font-style: italic;
+  padding-right: 0.12em;
+}
+.closing h1 {
+  font-size: 6.4cqw;
+  white-space: nowrap;
+}
+.closing h2 {
+  font-size: 3.84cqw;
+  margin-top: 0.4em;
+}
+.performance .copy,
+.gift .copy {
+  font-size: 5.3cqw;
+}
+.performance h2,
+.gift h2,
+.secret h2 {
+  font-size: 0.79em;
+  margin-top: 0.35em;
+  font-weight: 630;
+}
+.folio {
+  top: 81%;
+  bottom: 0;
+  font-size: 1.43cqw;
+  font-weight: 600;
+}
+.signature {
+  font: 400 2.9cqw/1 var(--display);
+  letter-spacing: -0.09em;
+}
+.signature i {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.3em;
+}
+.sculpture {
+  position: absolute;
+  left: 0;
+  top: 14.6%;
+  height: 66.4%;
+  width: 36.6%;
+  pointer-events: none;
+  animation: arrive 0.9s both;
+}
+.sculpture:not(:has(canvas)):after {
+  content: "";
+  position: absolute;
+  inset: 12% 26%;
+  background: var(--foil);
+  clip-path: polygon(
+    44% 0,
+    56% 0,
+    56% 28%,
+    100% 28%,
+    100% 36%,
+    56% 36%,
+    56% 100%,
+    44% 100%,
+    44% 36%,
+    0 36%,
+    0 28%,
+    44% 28%
+  );
+}
+.meter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.22cqw;
+  background: var(--foil);
+  transform-origin: left;
+  transform: scaleX(var(--film, 0));
+}
+.join {
+  text-align: center;
+  font-weight: 650;
+  color: var(--foil);
+  font-size: 1.5cqw;
+}
+.join svg {
+  height: 15cqw;
+  width: 15cqw;
+  display: block;
+  margin: auto;
+}
+.stage .join.corner {
+  position: absolute;
+  z-index: 3;
+  left: 3.2%;
+  top: 90.5%;
+  bottom: auto;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.25cqw;
+  font-size: 1.36cqw;
+  line-height: 1.25;
+  color: var(--foil);
+}
+.stage .join.corner svg {
+  height: 8.85cqw;
+  width: 8.85cqw;
+  margin: 0;
+}
+.stage:has(.corner) .signature {
+  visibility: hidden;
+}
+.stage:has(.corner) .folio {
+  justify-content: flex-end;
+}
+.stage:has(.corner) ~ .burst {
+  left: 26%;
+}
+.screen-tools,
+.signal {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  transition: opacity 0.3s;
+}
+.screen-tools > *,
+.signal {
+  background: #1d1417e6;
+  border: 1px solid #ffffff33;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.quiet {
+  cursor: none;
+}
+.quiet .screen-tools:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+.signal {
+  right: auto;
+  left: 10px;
+}
+.walltop {
+  position: absolute;
+  top: 13%;
+  left: 3.2%;
+  right: 3.2%;
+  font-size: 3.5cqw;
+  font-weight: 780;
+  letter-spacing: -0.05em;
+  color: var(--foil);
+}
+.walltop .wordmark {
+  display: none;
+}
+.invitation {
+  position: absolute;
+  inset: 25% 0 0;
+  text-align: center;
+  font-size: 4cqw;
+  font-weight: 700;
+  padding-top: 4cqw;
+  border-top: 1px solid var(--line);
+}
+.invitation .join {
+  margin-top: 2cqw;
+}
+.cards {
+  position: absolute;
+  display: flex;
+  inset: 26% 3.2% 6%;
+  border-block: 1px solid var(--line);
+  animation: arrive 0.6s both;
+}
+.cards.cycling {
+  animation:
+    arrive 0.5s both,
+    exitCard 0.4s ease-in 11.6s forwards;
+}
+.cards article {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 1.65cqw 2.2cqw;
+  line-height: 1.27;
+  font-weight: 680;
+  word-break: break-all;
+}
+.cards article + article {
+  border-left: 1px solid var(--line);
+}
+.cards p {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.cards .short {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.cards span,
+.cards footer {
+  font-size: 1.7cqw;
+  color: var(--foil);
+  font-weight: 550;
+}
+.cards footer {
+  text-align: right;
+}
+.solo article {
+  padding: 2cqw 4cqw;
+  text-align: right;
+}
+.solo span,
+.solo footer {
+  font-size: 2cqw;
+}
+.join.mini {
+  position: absolute;
+  right: 3.2%;
+  top: 10%;
+  font-size: 1.2cqw;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 1cqw;
+}
+.mini svg {
+  width: 7.7cqw;
+  height: 7.7cqw;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes exitCard {
+  to {
+    opacity: 0;
+    transform: translateY(-0.6cqw);
+  }
+}
+.burst {
+  position: absolute;
+  bottom: 1cqw;
+  left: 3cqw;
+  display: flex;
+  gap: 0.6cqw;
+  color: var(--gold);
+  filter: drop-shadow(0 1px 3px #30251099);
+  pointer-events: none;
+}
+.burst .emoji {
+  font-size: 4cqw;
+  animation: rise 2.4s ease-out both;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-21cqw) rotate(-12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}
+.stage.rolling:not(.title) .slice span {
+  white-space: pre-line;
+  line-height: 1.24;
+}
+/* Preserve the right-hand title and the bottom QR while the left column fills. */
+.performance:has(.slide-notes) .ghost {
+  display: none;
+}
+.slide-notes {
+  position: absolute;
+  top: 14.6%;
+  bottom: 19%;
+  left: 3.2%;
+  width: 30.4%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  color: var(--type);
+  z-index: 2;
+}
+.slide-notes article {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5cqw;
+  padding: 1.05cqw 0 0.75cqw;
+  border-top: 1px solid var(--line);
+  animation: arrive 0.5s both;
+}
+.slide-notes article > div {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  min-width: 0;
+  font-size: 1.28cqw;
+  font-weight: 600;
+}
+.slide-notes b {
+  color: var(--foil);
+  flex-shrink: 0;
+  letter-spacing: 0.015em;
+}
+.slide-notes span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.slide-notes p {
+  min-height: 0;
+  overflow: hidden;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  font-weight: 690;
+  font-size: 2.25cqw;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.special-art {
+  position: absolute;
+  left: 5.3%;
+  width: 26%;
+  top: 47.8%;
+  translate: 0 -50%;
+  color: var(--foil);
+}
+.special-art .rays {
+  animation: orbit 80s linear infinite;
+  transform-origin: center;
+}
+.special-art .ribbon {
+  transform-origin: 50% 38%;
+  animation: unfold 1.2s ease-out both;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scaleX(0.18) scaleY(0.45);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .special-art .rays,
+  .special-art .ribbon {
+    animation: none;
+  }
+}
+.screen-tools .position {
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+.quiet .screen-tools {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-notes article {
+    animation: none;
+  }
+}
