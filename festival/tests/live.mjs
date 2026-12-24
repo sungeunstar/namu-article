@@ -86,11 +86,14 @@ try {
   film.on("request", (r) => {
     if (r.url().includes("/api/live")) requests++;
   });
-  await film.clock.install();
+  const start = new Date("2026-12-25T00:00:00Z");
+  await film.clock.install({ time: start });
+  await film.clock.pauseAt(new Date(+start + 1000));
   await film.goto(base + "/christmas");
   await film.waitForSelector('[data-scene="0"] .sequence');
   await film.keyboard.press("ArrowRight");
-  await film.clock.fastForward(5000);
+  await film.waitForSelector(".sequence canvas", { state: "attached" });
+  await film.clock.fastForward(2000);
   assert.equal((await state()).pos, 0);
   await screen.keyboard.press("ArrowRight");
   await see(screen, "진행자 A · 진행자 B");
@@ -103,21 +106,42 @@ try {
   for (const page of [screen, film]) {
     assert.equal(await page.locator("audio,input[type=file]").count(), 0);
   }
+  const starts = [0, 5, 11.5, 19, 26, 33.5, 38, 47, 53, 61.5, 68, 74.5, 83, 90, 120];
   const chapters = [
-    "십자가와 부활", "믿음", "그리스도와 하나 되어", "하나님 나라의 회복",
-    "한 몸 된 교회", "성탄의 기쁨", "2026년 12월 25일",
+    "성탄의 의미",
+    "창조",
+    "타락",
+    "약속",
+    "성탄",
+    "구유에서 십자가까지",
+    "십자가와 부활",
+    "우리의 주님",
+    "그리스도와의 연합",
+    "이미 임한 하나님 나라",
+    "한 몸 된 교회",
+    "다시 오실 예수님",
+    "성탄의 기쁨",
   ];
-  for (let i = 1; i <= 13; i++) {
-    await film.clock.fastForward(i === 13 ? 30000 : 7500);
-    await film.waitForSelector('[data-scene="' + (i % 13) + '"]', {
+  // Sample two seconds into each chapter, including the first one after looping.
+  for (let i = 0; i < starts.length; i++) {
+    if (i > 0) {
+      await film.clock.fastForward((starts[i] - starts[i - 1]) * 1000 - 64);
+      await film.clock.runFor(64);
+    }
+    const chapter = i % 14;
+    await film.waitForSelector('[data-scene="' + chapter + '"]', {
       timeout: 4500,
     });
     assert.equal(await film.locator(".join").count(), 0);
-    if (i >= 6 && i <= 12) {
-      const plate = film.locator('[data-chapter="' + i + '"]');
-      assert.equal(await plate.locator(".caption").textContent(),
-        String(i + 1).padStart(2, "0") + " — " + chapters[i - 6]);
-      if (i === 12) await see(film, "NAMU");
+    const plate = film.locator('[data-chapter="' + chapter + '"]');
+    if (chapter < chapters.length) {
+      assert.equal(
+        await plate.locator(".caption").textContent(),
+        String(chapter + 1).padStart(2, "0") + " — " + chapters[chapter],
+      );
+    } else {
+      await see(film, "NAMU");
+      assert.equal(await plate.locator("h2").textContent(), "CROSSMAS 2026");
     }
     if (i === 6) await shot(film, "christmas-ending");
   }

@@ -14,7 +14,6 @@ import { Maximize, Minimize } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { reactionEmoji } from "@/lib/model";
 import { post, useLive } from "@/lib/live";
-import { filmUnits, indexAt, scenes } from "@/lib/film";
 import type { Screen, Pulse } from "@/lib/model";
 import "@fontsource/bodoni-moda/latin-400.css";
 import "@fontsource/bodoni-moda/latin-400-italic.css";
@@ -286,7 +285,7 @@ function Burst({ pulse }: { pulse: Pulse }) {
   );
 }
 
-type Slide = Omit<(typeof scenes)[number], "ghost"> & { ghost: string };
+type Slide = { line: string; accent: string; tone: string; label: string; ghost: string };
 const title = {
   line: "NAMU",
   accent: "CROSSMAS",
@@ -294,8 +293,7 @@ const title = {
   ghost: "",
   label: "2026 나무십자가교회 성탄축제",
 };
-type Projection = Screen | { mode: "opening" };
-function resolve(data: Projection, index: number): Slide {
+function resolve(data: Screen): Slide {
   switch (data.mode) {
     case "performance":
       return {
@@ -332,7 +330,7 @@ function resolve(data: Projection, index: number): Slide {
     case "messages":
       return { ...title, tone: "ink" };
     default:
-      return index < 0 ? title : scenes[index];
+      return title;
   }
 }
 
@@ -403,35 +401,18 @@ function SpecialArt({ gift }: { gift: boolean }) {
   );
 }
 
-function Show({ data, film }: { data: Projection; film: boolean }) {
-  const [index, select] = useState(film ? 0 : -1);
+function Show({ data }: { data: Screen }) {
   const scene = useRef<HTMLElement>(null);
-  const motion = useRef({ phase: 0, turn: 0, beat: 0 });
+  const motion = useRef({ phase: 0, turn: 0 });
   const timeline = useRef<gsap.core.Timeline | null>(null);
-  const score = useRef<gsap.core.Timeline | null>(null);
   const opening = data.mode === "opening";
-  const slide = resolve(data, index);
-  const isTitle = opening && (index === -1 || index === scenes.length - 1);
-  const full = opening && index >= 0;
-  const key = [data.mode, index, slide.line, slide.accent, slide.label].join(
-    "|",
-  );
+  const slide = resolve(data);
+  const key = [data.mode, slide.line, slide.accent, slide.label].join("|");
   const reduce = useRef(false);
-  const previewStart = useRef(0);
-  const previewLength = useRef(90);
-  const previewOffset = useRef(0);
-  const [still, setStill] = useState(false);
-  useLayoutEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion:reduce)");
-    const change = () => setStill(media.matches);
-    change();
-    media.addEventListener("change", change);
-    return () => media.removeEventListener("change", change);
-  }, []);
   useLayoutEffect(() => {
     const node = scene.current!;
     reduce.current = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if (reduce.current || full) return;
+    if (reduce.current) return;
     const q = gsap.utils.selector(node);
     const tl = gsap.timeline({
       paused: true,
@@ -446,7 +427,7 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
       {
         scaleX: 0,
         duration: 0.74,
-        transformOrigin: index % 2 === 0 ? "left" : "right",
+        transformOrigin: "right",
       },
       0,
     );
@@ -479,79 +460,20 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
       tl.revert();
       timeline.current = null;
     };
-  }, [key, full, index, still]);
+  }, [key]);
   useLayoutEffect(() => {
-    const root = scene.current!;
     let raf = 0;
-    let lastProgress = -1;
     const entered = performance.now();
-    if (film && !previewStart.current) {
-      const params = new URLSearchParams(location.search);
-      const length =
-        params.get("preview") === "1" && params.get("duration") !== "120"
-          ? 90
-          : 120;
-      previewStart.current = performance.now();
-      previewLength.current = length;
-      previewOffset.current =
-        params.get("ending") === "1" ? (length * 56) / filmUnits : 0;
-    }
     function tick(now: number) {
-      const duration = previewLength.current;
-      const elapsed =
-        previewOffset.current +
-        ((Math.max(0, now - previewStart.current) / 1000) %
-          (duration - previewOffset.current));
-      const n = film ? indexAt(elapsed, duration) : -1;
-      if (n !== index) {
-        select(n);
-        return;
-      }
-      const phase = full
-        ? Math.min(1, (elapsed * filmUnits) / duration / 10 - index)
-        : 0;
       motion.current.phase = reduce.current ? 0.5 : now * 0.00019;
-      const beat = full ? (elapsed / duration) * filmUnits : 0;
-      motion.current.beat = reduce.current ? 0 : beat;
-      if (full && !reduce.current) {
-        const t = Math.min(1, Math.max(0, (beat - 57.6) / 4.18));
-        motion.current.turn = t * t * (3 - 2 * t) * Math.PI;
-        motion.current.phase = Math.min(71, Math.max(48, beat)) * 0.23;
-      } else motion.current.turn = 0;
-      if (full) {
-        const progress = elapsed / duration;
-        if (lastProgress !== progress) {
-          score.current?.time(progress * filmUnits);
-          root.style.setProperty("--film", String(progress));
-          root.style.setProperty(
-            "--drift",
-            reduce.current ? "0%" : phase * 6 - 3 + "%",
-          );
-          lastProgress = progress;
-        }
-      }
-      if (!full) timeline.current?.time(Math.min(2, (now - entered) / 1000));
+      timeline.current?.time(Math.min(2, (now - entered) / 1000));
       raf = requestAnimationFrame(tick);
     }
-    tick(performance.now());
+    tick(entered);
     return () => cancelAnimationFrame(raf);
-  }, [opening, index, full, film, key, still]);
-  if (full && !still)
-    return (
-      <section ref={scene} data-scene={index} className="stage rolling">
-        <Sequence index={index} score={score}>
-          <Cross motion={motion} opening />
-        </Sequence>
-      </section>
-    );
-  const sculpt =
-    data.mode === "closing" ||
-    (opening && (!slide.ghost || [3, 5, 6].includes(index)));
-  const number = full
-    ? String(index + 1).padStart(2, "0")
-    : !opening
-      ? String(data.pos + 1).padStart(2, "0")
-      : null;
+  }, [key]);
+  const sculpt = data.mode === "closing" || opening;
+  const number = opening ? null : String(data.pos + 1).padStart(2, "0");
   const long = Math.max(
     ...slide.line.split("\n").map((line) => line.length),
     slide.accent.length,
@@ -559,13 +481,11 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
   return (
     <section
       ref={scene}
-      data-scene={index}
       className={[
         "stage",
         data.mode,
         slide.tone,
-        isTitle ? "title" : "",
-        full ? "rolling" : "",
+        opening ? "title" : "",
       ].join(" ")}
     >
       <div key={key} className="edition">
@@ -599,7 +519,7 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
             <div
               className="copy"
               style={
-                !isTitle && long > 13
+                !opening && long > 13
                   ? {
                       fontSize:
                         (long > 40 ? 2.75 : long > 24 ? 3.55 : 4.1) + "cqw",
@@ -621,14 +541,13 @@ function Show({ data, film }: { data: Projection; film: boolean }) {
                 <i>N</i>amu Crossmas
               </div>
               <span>
-                {opening && index < 0
+                {opening
                   ? "Merry Christmas!"
                   : data.mode === "closing"
                     ? "NAMU CROSSMAS 2026"
                     : "구유에서 십자가까지"}
               </span>
             </footer>
-            {full && <div className="meter" />}
           </>
         )}
       </div>
@@ -689,14 +608,14 @@ function Projector({ live }: { live?: ReturnType<typeof useLive<"screen">> }) {
     >
       <div className="canvasbox">
         {!live && mounted ? (
-          <Show data={{ mode: "opening" }} film />
+          <Sequence />
         ) : value ? (
           <ParticipationUrl.Provider value={value.phoneUrl || ""}>
-            <Show
-              key={value.slideId + value.mode}
-              data={value}
-              film={value.pos === 0 && value.mode === "opening"}
-            />
+            {value.pos === 0 && value.mode === "opening" ? (
+              <Sequence key={value.slideId} />
+            ) : (
+              <Show key={value.slideId + value.mode} data={value} />
+            )}
           </ParticipationUrl.Provider>
         ) : (
           <p>{error || "NAMU CROSSMAS"}</p>

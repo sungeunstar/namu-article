@@ -17,15 +17,12 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { createEmblems } from "./emblems";
 
 // Stacked, open brass contours catch the light as the camera passes the cross.
 export default function Cross({
   motion,
-  opening = false,
 }: {
-  motion: RefObject<{ phase: number; turn: number; beat: number }>;
-  opening?: boolean;
+  motion: RefObject<{ phase: number; turn: number }>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -106,8 +103,6 @@ export default function Cross({
       return line;
     });
     scene.add(sculpture);
-    const emblems = opening ? createEmblems() : null;
-    if (emblems) scene.add(emblems.group);
     const key = new DirectionalLight(0xffedcc, 3.4),
       edge = new DirectionalLight(0xffb363, 4);
     edge.position.set(-5, 4, -2);
@@ -132,16 +127,9 @@ export default function Cross({
       previous = -1;
     function draw() {
       const v = motion.current;
-      const showEmblems = emblems && v.beat >= 70.4 && v.beat < 120;
-      const stamp = showEmblems ? v.beat : v.phase;
-      if (previous !== stamp) {
-        const t = showEmblems ? v.beat * 0.17 : v.phase;
-        previous = stamp;
-        sculpture.visible = !showEmblems;
-        if (emblems) {
-          emblems.group.visible = !!showEmblems;
-          if (showEmblems) emblems.update(v.beat);
-        }
+      if (previous !== v.phase) {
+        const t = v.phase;
+        previous = t;
         const angle = 0.38 * Math.sin(t * 1.3 + 0.75);
         camera.position.set(
           0.8 * Math.sin(t),
@@ -172,9 +160,8 @@ export default function Cross({
       path.dispose();
       gold.dispose();
       rim.dispose();
-      emblems?.dispose();
       renderer.dispose();
     };
-  }, [motion, opening]);
+  }, [motion]);
   return <div className="sculpture" aria-hidden="true" ref={ref} />;
 }

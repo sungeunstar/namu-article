@@ -39,12 +39,6 @@
   --dim: #a12230;
   --line: #eebf9480;
 }
-.stage.pine,
-.plate.pine {
-  --stock: #0b332d;
-  --foil: #ffcf82;
-  --dim: #155047;
-}
 .stage.ivory {
   --stock: #fffdf2;
   --type: #770012;
@@ -185,8 +179,6 @@
   padding-block: 0.13em;
   margin-block: -0.13em;
 }
-.stage[data-scene="0"] .copy,
-.stage[data-scene="5"] .copy,
 .secret h1,
 .closing h1 {
   font-family: var(--display);
@@ -194,8 +186,6 @@
   font-weight: 400;
   letter-spacing: -0.055em;
 }
-.stage[data-scene="0"] h1,
-.stage[data-scene="5"] h1,
 .secret h1,
 .closing h1 {
   font-style: italic;
@@ -485,21 +475,6 @@
   .burst {
     display: none;
   }
-}
-.rolling .mast,
-.rolling .folio {
-  font-family: var(--display);
-}
-.rolling .caption,
-.rolling .mast span:last-child,
-.rolling .folio > span,
-.rolling.opening:not(.title, [data-scene="0"], [data-scene="5"]) .copy {
-  font-family: var(--sans-ko);
-  font-weight: 600;
-}
-.stage.rolling:not(.title) .slice span {
-  white-space: pre-line;
-  line-height: 1.24;
 }
 /* Preserve the right-hand title and the bottom QR while the left column fills. */
 .performance:has(.slide-notes) .ghost {
