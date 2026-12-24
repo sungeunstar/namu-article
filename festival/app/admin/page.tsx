@@ -177,15 +177,19 @@ export default function Control() {
         <a href="/screen" target="_blank" rel="noopener">
           스크린 열기 <ExternalLink size={14} />
         </a>
-        <button
-          onClick={() => {
-            change(null);
-            setName("");
-            void act({ op: "logout" });
-          }}
-        >
-          로그아웃
-        </button>
+        {s.directAdmin ? (
+          <strong>로그인 없이 관리 중</strong>
+        ) : (
+          <button
+            onClick={() => {
+              change(null);
+              setName("");
+              void act({ op: "logout" });
+            }}
+          >
+            로그아웃
+          </button>
+        )}
       </header>
       {(error || alert) && (
         <div role="alert" className="warning">

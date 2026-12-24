@@ -16,7 +16,13 @@ function sign(s: string) {
 function same(a: string, b: string) {
   return timingSafeEqual(Buffer.from(sign(a)), Buffer.from(sign(b)));
 }
+// Only the designated event host accepts direct access. Other aliases stay protected.
+function directAdmin(req: NextRequest) {
+  const host = process.env.ADMIN_OPEN_HOST?.trim().toLowerCase();
+  return !!host && req.headers.get("host")?.toLowerCase() === host;
+}
 function authorized(req: NextRequest) {
+  if (directAdmin(req)) return true;
   const [exp, sig] = req.cookies.get(cookie)?.value.split(".") || [];
   return (
     !!exp &&
@@ -69,7 +75,12 @@ export async function GET(req: NextRequest) {
   if (view === "admin" && !authorized(req))
     return fail("로그인이 필요합니다.", 401);
   try {
-    return reply({ ...(await run(view)), local });
+    const data = await run(view);
+    return reply(
+      view === "admin"
+        ? { ...data, local, directAdmin: directAdmin(req) }
+        : { ...data, local },
+    );
   } catch {
     return fail("행사 서버에 다시 연결하고 있어요.", 503);
   }

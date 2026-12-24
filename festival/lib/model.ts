@@ -109,6 +109,7 @@ export type Film = {
 };
 export type Admin = State &
   Film & {
+    directAdmin: boolean;
     letters: Letter[];
     phoneAvailable?: boolean;
     phoneUrl?: string;
