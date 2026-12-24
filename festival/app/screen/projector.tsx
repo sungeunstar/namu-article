@@ -18,9 +18,6 @@ import { filmUnits, indexAt, scenes } from "@/lib/film";
 import type { Screen, Pulse } from "@/lib/model";
 import "@fontsource/bodoni-moda/latin-400.css";
 import "@fontsource/bodoni-moda/latin-400-italic.css";
-import "@fontsource/noto-serif-kr/korean-500.css";
-import "@fontsource/noto-serif-kr/korean-700.css";
-import "@fontsource/noto-serif-kr/latin-700.css";
 import "./screen.css";
 import { Sequence } from "./sequence";
 

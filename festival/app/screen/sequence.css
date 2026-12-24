@@ -51,7 +51,7 @@
   translate: 0 -50%;
   transform: none;
   text-align: right;
-  font: 700 5.6cqw/1.16 var(--serif-ko);
+  font: 600 5.6cqw/1.16 var(--sans-ko);
   letter-spacing: -0.045em;
   word-break: keep-all;
   perspective: 96cqw;
@@ -219,11 +219,4 @@
 .sequence .mast,
 .sequence .folio {
   color: #f8c772;
-}
-
-/* One serif family for the whole screen: Bodoni Moda (Latin) + Noto Serif KR (Korean). */
-.sequence .caption,
-.sequence .mast,
-.sequence .folio {
-  font-family: var(--display);
 }

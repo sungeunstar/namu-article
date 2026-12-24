@@ -27,8 +27,8 @@
   --foil: #f8c772;
   --line: #bd8c567a;
   --dim: #462128;
-  --display: "Bodoni Moda", "Noto Serif KR", serif;
-  --serif-ko: "Noto Serif KR", "Bodoni Moda", serif;
+  --sans-ko: "Pretendard Variable", sans-serif;
+  --display: "Bodoni Moda", var(--sans-ko);
   color: var(--type);
   background: #0e0204;
   font-variant-numeric: tabular-nums;
@@ -479,6 +479,17 @@
   .burst {
     display: none;
   }
+}
+.rolling .mast,
+.rolling .folio {
+  font-family: var(--display);
+}
+.rolling .caption,
+.rolling .mast span:last-child,
+.rolling .folio > span,
+.rolling.opening:not(.title, [data-scene="0"], [data-scene="5"]) .copy {
+  font-family: var(--sans-ko);
+  font-weight: 600;
 }
 .stage.rolling:not(.title) .slice span {
   white-space: pre-line;
